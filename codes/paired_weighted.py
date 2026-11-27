@@ -464,13 +464,13 @@ def icumulative(q, r, s, t, u, covariates, majorticks, minorticks,
     # Clean up the whitespace in the plot.
     plt.tight_layout()
     # Set the locations (in the plot) of the covariate values.
-    xmid = s[:(len(s) * fraction)][-1] / 2
+    xmid = s[:int(len(s) * fraction)][-1] / 2
     toptext = plt.text(
-        xmid, max(2 * lenscale, np.max((qa - ra)[:(len(qa) * fraction)])), '',
-        ha='center', va='bottom')
+        xmid, max(2 * lenscale, np.max((qa - ra)[:int(len(qa) * fraction)])),
+        '', ha='center', va='bottom')
     bottomtext = plt.text(
-        xmid, min(-2 * lenscale, np.min((qa - ra)[:(len(qa) * fraction)])), '',
-        ha='center', va='top')
+        xmid, min(-2 * lenscale, np.min((qa - ra)[:int(len(qa) * fraction)])),
+        '', ha='center', va='top')
     # Set up interactivity.
     binding_id = plt.connect('motion_notify_event', on_move)
     plt.connect('button_press_event', on_click)
