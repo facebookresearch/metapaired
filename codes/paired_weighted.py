@@ -228,7 +228,7 @@ def cumulative(q, r, s, majorticks, minorticks, filename='cumulative.pdf',
           np.arange(0, 1 + 1 / majorticks / 2, 1 / majorticks).tolist()]
     alist = (lenxf - 1) * np.arange(0, 1 + 1 / majorticks / 2, 1 / majorticks)
     alist = alist.tolist()
-    # Jitter minor ticks that overlap with major ticks lest Pyplot omit them.
+    # Jitter major ticks that overlap with minor ticks lest Pyplot omit them.
     alabs = []
     for a in alist:
         multiple = x[int(a)] * majorticks
@@ -447,7 +447,7 @@ def icumulative(q, r, s, t, u, covariates, majorticks, minorticks,
           np.arange(0, 1 + 1 / majorticks / 2, 1 / majorticks).tolist()]
     alist = (lenxf - 1) * np.arange(0, 1 + 1 / majorticks / 2, 1 / majorticks)
     alist = alist.tolist()
-    # Jitter minor ticks that overlap with major ticks lest Pyplot omit them.
+    # Jitter major ticks that overlap with minor ticks lest Pyplot omit them.
     alabs = []
     for a in alist:
         multiple = x[int(a)] * majorticks
@@ -479,7 +479,7 @@ def icumulative(q, r, s, t, u, covariates, majorticks, minorticks,
     plt.close()
 
 
-def equiscores(q, r, s, nbins, filename='equiscore.pdf', weights=None,
+def equiscores(q, r, s, nbins, filename='equiscores.pdf', weights=None,
                top=None, left=None, right=None):
     """
     Reliability diagram with roughly equispaced average scores over bins
@@ -568,7 +568,7 @@ def equiscores(q, r, s, nbins, filename='equiscore.pdf', weights=None,
     plt.close()
 
 
-def equierrs(q, r, s, nbins, rng, filename='equibins.pdf', weights=None,
+def equierrs(q, r, s, nbins, rng, filename='equierrs.pdf', weights=None,
              top=None, left=None, right=None):
     """
     Reliability diagram with similar ratio L2-norm / L1-norm of weights by bin
@@ -617,6 +617,9 @@ def equierrs(q, r, s, nbins, rng, filename='equibins.pdf', weights=None,
                 for k in range(len(inbin) - 1)]
         binb = [(w[inbin[k]:inbin[k + 1]] * b[inbin[k]:inbin[k + 1]]).sum()
                 for k in range(len(inbin) - 1)]
+        wbin = np.ndarray(wbin)
+        bina = np.ndarray(bina)
+        binb = np.ndarray(binb)
         # Normalize the sum for each bin to compute the weighted average.
         bina = np.divide(bina, wbin, where=wbin != 0)
         bina[wbin == 0] = np.nan
