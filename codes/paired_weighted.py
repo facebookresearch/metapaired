@@ -188,7 +188,7 @@ def cumulative(q, r, s, majorticks, minorticks, filename='cumulative.pdf',
     rsub = np.insert(r, 0, [0])[:(int(len(r) * fraction) + 1)]
     qsub = np.insert(q, 0, [0])[:(int(len(q) * fraction) + 1)]
     wsub = w[:int(len(w) * fraction)]
-    wsub /= wsub.sum()
+    wsub = wsub / wsub.sum()
     if expected_vals:
         lenscale = np.sum(wsub**2 * qsub[1:] * (1 - qsub[1:]) * f)
         lenscale += np.sum(wsub**2 * rsub[1:] * (1 - rsub[1:]) * f)
@@ -409,7 +409,7 @@ def icumulative(q, r, s, t, u, covariates, majorticks, minorticks,
     rsub = np.insert(r, 0, [0])[:(int(len(r) * fraction) + 1)]
     qsub = np.insert(q, 0, [0])[:(int(len(q) * fraction) + 1)]
     wsub = w[:int(len(w) * fraction)]
-    wsub /= wsub.sum()
+    wsub = wsub / wsub.sum()
     if expected_vals:
         lenscale = np.sum(wsub**2 * qsub[1:] * (1 - qsub[1:]) * f)
         lenscale += np.sum(wsub**2 * rsub[1:] * (1 - rsub[1:]) * f)
